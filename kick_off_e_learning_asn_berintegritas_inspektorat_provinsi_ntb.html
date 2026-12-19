@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KICK OFF E-LEARNING ASN BERINTEGRITAS — Inspektorat Provinsi NTB</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+        }
+        /* Memastikan container tetap rapi saat mode fullscreen aktif */
+        #player-shell:fullscreen {
+            background-color: #000000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1rem;
+            border-radius: 0;
+            border: none;
+            width: 100vw;
+            height: 100vh;
+        }
+        #player-shell:fullscreen #video-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 0 !important;
+            height: auto !important;
+            max-height: calc(100vh - 96px);
+            border-radius: 0.75rem;
+        }
+        #player-shell:-webkit-full-screen {
+            background-color: #000000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1rem;
+            width: 100vw;
+            height: 100vh;
+        }
+        kbd {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-blue-500/30 selection:text-blue-200">
+
+    <!-- Background Gradient Glow -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-blue-600/15 blur-[120px] rounded-full"></div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[350px] bg-emerald-600/10 blur-[120px] rounded-full"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full border-b border-slate-800/80 bg-slate-950/60 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <!-- Icon Play -->
+                    <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-tight">
+                        KICK OFF E-LEARNING ASN BERINTEGRITAS
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-400">
+                        Inspektorat Provinsi NTB
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <!-- Status Badge -->
+                <span id="status-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="status-text">Sedang Tayang</span>
+                </span>
+
+                <!-- Link Asli Canva -->
+                <a href="https://www.canva.com/design/DAHeDzWw3bc/7wvH2RV9ghbBhc5dyhm0Uw/watch?utm_content=DAHeDzWw3bc&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition">
+                    <span>Buka di Canva</span>
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col justify-center">
+
+        <!-- Shell yang masuk ke mode Fullscreen -->
+        <div id="player-shell" class="w-full rounded-2xl bg-slate-900/80 border border-slate-800 shadow-2xl shadow-black/50 p-3 sm:p-4 backdrop-blur-sm transition-all">
+
+            <!-- Wrapper Video 16:9 -->
+            <div id="video-wrapper"
+                 style="position: relative; width: 100%; height: 0; padding-top: 56.2500%; padding-bottom: 0; overflow: hidden; border-radius: 12px; will-change: transform;"
+                 class="bg-black shadow-inner border border-slate-800/60">
+
+                <iframe id="canva-iframe"
+                        loading="lazy"
+                        style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;"
+                        src="https://www.canva.com/design/DAHeDzWw3bc/7wvH2RV9ghbBhc5dyhm0Uw/watch?embed"
+                        allowfullscreen="allowfullscreen"
+                        allow="fullscreen">
+                </iframe>
+
+                <!-- Overlay saat Video Dihentikan / Dijeda -->
+                <div id="paused-overlay"
+                     class="hidden absolute inset-0 z-20 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center text-center p-6 transition-opacity">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white mb-1">Tayangan Dihentikan / Dijeda</h2>
+                    <p class="text-sm text-slate-400 max-w-md mb-6">
+                        Klik tombol di bawah atau tekan <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 text-xs">Spasi</kbd> / <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 text-xs">R</kbd> untuk menayangkan kembali dari awal.
+                    </p>
+                    <button id="overlay-play-btn"
+                            type="button"
+                            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold shadow-lg shadow-blue-600/30 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <span>Putar Kembali</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Control Bar -->
+            <div class="mt-3 sm:mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+                <!-- Left Controls: Pause/Stop & Replay -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Tombol Pause / Stop / Resume -->
+                    <button id="toggle-stop-btn"
+                            type="button"
+                            title="Hentikan atau Putar Kembali (Spasi / K)"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 active:scale-[0.98] transition">
+                        <svg id="stop-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 6h12v12H6z"/>
+                        </svg>
+                        <span id="stop-label">Pause / Stop</span>
+                        <kbd class="hidden sm:inline-block ml-1 px-1.5 py-0.5 text-[10px] rounded bg-amber-950/60 border border-amber-500/30 text-amber-200">Spasi</kbd>
+                    </button>
+
+                    <!-- Tombol Replay -->
+                    <button id="replay-btn"
+                            type="button"
+                            title="Putar Ulang dari Awal (R)"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 active:scale-[0.98] transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span>Replay</span>
+                        <kbd class="hidden sm:inline-block ml-1 px-1.5 py-0.5 text-[10px] rounded bg-slate-900 border border-slate-600 text-slate-300">R</kbd>
+                    </button>
+                </div>
+
+                <!-- Right Controls: Fullscreen -->
+                <div class="flex items-center gap-2.5 ml-auto">
+                    <button id="fullscreen-btn"
+                            type="button"
+                            title="Layar Penuh (F)"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/20 active:scale-[0.98] transition">
+                        <svg id="fs-enter-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                        </svg>
+                        <svg id="fs-exit-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9L4 4m0 0v5m0-5h5m6 5l5-5m0 0v5m0-5h-5M9 15l-5 5m0 0v-5m0 5h5m6-5l5 5m0 0v-5m0 5h-5"/>
+                        </svg>
+                        <span id="fs-label">Full Screen</span>
+                        <kbd class="hidden sm:inline-block ml-1 px-1.5 py-0.5 text-[10px] rounded bg-blue-800/70 border border-blue-400/40 text-blue-100">F</kbd>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bar Informasi Pintasan Keyboard -->
+        <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                <span class="text-slate-400">Layar Penuh</span>
+                <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-semibold">F</kbd>
+            </div>
+            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                <span class="text-slate-400">Putar Ulang</span>
+                <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-semibold">R</kbd>
+            </div>
+            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                <span class="text-slate-400">Stop / Putar</span>
+                <div class="flex gap-1">
+                    <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-semibold">Spasi</kbd>
+                    <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-semibold">K</kbd>
+                </div>
+            </div>
+            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                <span class="text-slate-400">Keluar Layar Penuh</span>
+                <kbd class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-semibold">Esc</kbd>
+            </div>
+        </div>
+
+        <!-- Catatan Teknis Singkat -->
+        <p class="mt-4 text-center text-xs text-slate-500">
+            Catatan: Karena pembatasan keamanan iframe Canva, tombol <strong>Pause / Stop</strong> bekerja di tingkat penayang (menghentikan frame &amp; suara seketika) dan <strong>Replay</strong> memuat ulang video dari awal.
+        </p>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-slate-800/70 py-5 px-4 text-center text-xs sm:text-sm text-slate-500">
+        <a href="https://www.canva.com/design/DAHeDzWw3bc/7wvH2RV9ghbBhc5dyhm0Uw/watch?utm_content=DAHeDzWw3bc&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link"
+           target="_blank" rel="noopener noreferrer"
+           class="text-slate-300 hover:text-blue-400 font-medium underline underline-offset-4 decoration-slate-700 hover:decoration-blue-400 transition">
+            KICK OFF E-LEARNING ASN BERINTEGRITAS
+        </a>
+        by <span class="text-slate-400 font-medium">Inspektorat Provinsi NTB</span>
+    </footer>
+
+    <script>
+        (function () {
+            const EMBED_BASE_URL = "https://www.canva.com/design/DAHeDzWw3bc/7wvH2RV9ghbBhc5dyhm0Uw/watch?embed";
+
+            const playerShell = document.getElementById("player-shell");
+            const iframe = document.getElementById("canva-iframe");
+            const pausedOverlay = document.getElementById("paused-overlay");
+
+            const toggleStopBtn = document.getElementById("toggle-stop-btn");
+            const stopIcon = document.getElementById("stop-icon");
+            const stopLabel = document.getElementById("stop-label");
+            const overlayPlayBtn = document.getElementById("overlay-play-btn");
+            const replayBtn = document.getElementById("replay-btn");
+
+            const fullscreenBtn = document.getElementById("fullscreen-btn");
+            const fsEnterIcon = document.getElementById("fs-enter-icon");
+            const fsExitIcon = document.getElementById("fs-exit-icon");
+            const fsLabel = document.getElementById("fs-label");
+
+            const statusBadge = document.getElementById("status-badge");
+            const statusDot = document.getElementById("status-dot");
+            const statusText = document.getElementById("status-text");
+
+            let isStopped = false;
+
+            function setStatusUI(stopped) {
+                if (stopped) {
+                    statusBadge.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20";
+                    statusDot.className = "w-2 h-2 rounded-full bg-amber-400";
+                    statusText.textContent = "Dihentikan / Dijeda";
+
+                    stopLabel.textContent = "Putar Kembali";
+                    stopIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+                    toggleStopBtn.className = "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 active:scale-[0.98] transition";
+
+                    pausedOverlay.classList.remove("hidden");
+                } else {
+                    statusBadge.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+                    statusDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                    statusText.textContent = "Sedang Tayang";
+
+                    stopLabel.textContent = "Pause / Stop";
+                    stopIcon.innerHTML = '<path d="M6 6h12v12H6z"/>';
+                    toggleStopBtn.className = "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 active:scale-[0.98] transition";
+
+                    pausedOverlay.classList.add("hidden");
+                }
+            }
+
+            // Menghentikan iframe sepenuhnya agar suara/tayangan berhenti
+            function stopVideo() {
+                isStopped = true;
+                iframe.src = "about:blank";
+                setStatusUI(true);
+            }
+
+            // Memuat ulang video dari awal dengan cache-busting parameter
+            function replayVideo() {
+                isStopped = false;
+                const sep = EMBED_BASE_URL.includes("?") ? "&" : "?";
+                iframe.src = `${EMBED_BASE_URL}${sep}t=${Date.now()}`;
+                setStatusUI(false);
+            }
+
+            function toggleStopResume() {
+                if (isStopped) {
+                    replayVideo();
+                } else {
+                    stopVideo();
+                }
+            }
+
+            // Toggle Full Screen pada container shell agar control bar tetap bisa diakses
+            function toggleFullscreen() {
+                if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                    if (playerShell.requestFullscreen) {
+                        playerShell.requestFullscreen().catch(() => {});
+                    } else if (playerShell.webkitRequestFullscreen) {
+                        playerShell.webkitRequestFullscreen();
+                    }
+                } else {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen().catch(() => {});
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    }
+                }
+            }
+
+            function updateFullscreenUI() {
+                const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+                if (isFs) {
+                    fsEnterIcon.classList.add("hidden");
+                    fsExitIcon.classList.remove("hidden");
+                    fsLabel.textContent = "Keluar Full Screen";
+                } else {
+                    fsEnterIcon.classList.remove("hidden");
+                    fsExitIcon.classList.add("hidden");
+                    fsLabel.textContent = "Full Screen";
+                }
+            }
+
+            // Event Listeners tombol
+            toggleStopBtn.addEventListener("click", toggleStopResume);
+            overlayPlayBtn.addEventListener("click", replayVideo);
+            replayBtn.addEventListener("click", replayVideo);
+            fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+            document.addEventListener("fullscreenchange", updateFullscreenUI);
+            document.addEventListener("webkitfullscreenchange", updateFullscreenUI);
+
+            // Shortcut Keyboard
+            document.addEventListener("keydown", function (e) {
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+                if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+                const key = e.key.toLowerCase();
+
+                if (key === "f") {
+                    e.preventDefault();
+                    toggleFullscreen();
+                } else if (key === "r") {
+                    e.preventDefault();
+                    replayVideo();
+                } else if (key === " " || key === "k") {
+                    e.preventDefault();
+                    toggleStopResume();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
